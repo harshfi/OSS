@@ -5,14 +5,19 @@ import { modules } from "@/components/learn/ModuleData";
 interface RouteSeoConfig {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath?: string;
   robots?: string;
 }
 
+const DEFAULT_KEYWORDS =
+  "FirstPR, open source, open source contribution, first pull request, first PR, good first issue, git tutorial, github fork, pull request workflow, GSoC, Google Summer of Code, LFX, Linux Foundation Mentorship, LFX Mentorship, Outreachy, GSoD, Google Season of Docs, Hacktoberfest";
+
 const DEFAULT_SEO: RouteSeoConfig = {
-  title: "FirstPR — Make Your First Open-Source Contribution & Merged PR",
+  title: "FirstPR — Open Source, First Pull Request, GSoC & LFX Guide",
   description:
-    "A guided, animated, hands-on path from 'what is a fork?' to your first merged Pull Request. Practice Git safely, find Good First Issues, and prepare for GSoC & LFX.",
+    "A guided, interactive path from 'what is a fork?' to your first merged Pull Request. Practice Git in a safe Terminal Lab, find Good First Issues, and prepare for Google Summer of Code (GSoC), Linux Foundation Mentorship (LFX), and Outreachy.",
+  keywords: DEFAULT_KEYWORDS,
 };
 
 const ROUTE_SEO: Record<string, RouteSeoConfig> = {
@@ -43,29 +48,39 @@ const ROUTE_SEO: Record<string, RouteSeoConfig> = {
       "Search live beginner-friendly 'good first issue' tickets across open-source GitHub repositories filtered by language and topic.",
   },
   "/gsoc": {
-    title: "Google Summer of Code (GSoC) Guide & Insights — FirstPR",
+    title: "Google Summer of Code (GSoC) Guide, Proposal & Readiness — FirstPR",
     description:
-      "Everything you need to prepare for Google Summer of Code: selection rubric, communication matrix, trust ladder, proposal guide, and readiness audit.",
+      "Complete Google Summer of Code (GSoC) preparation guide: selection rubric, communication matrix, contributor trust ladder, proposal guide, and readiness audit.",
+    keywords:
+      "GSoC, Google Summer of Code, GSoC guide, GSoC proposal, GSoC readiness, GSoC selection rubric, open source mentorship, FirstPR",
   },
   "/gsoc/orgs": {
-    title: "GSoC Organizations Directory — FirstPR",
+    title: "Google Summer of Code (GSoC) Organizations Directory — FirstPR",
     description:
-      "Browse and filter Google Summer of Code organizations by tech stack, category, and participation history.",
+      "Browse and filter Google Summer of Code (GSoC) mentoring organizations by tech stack, programming language, category, and participation history.",
+    keywords:
+      "GSoC organizations, Google Summer of Code organizations, GSoC org list, GSoC projects, open source organizations, FirstPR",
   },
   "/lfx": {
-    title: "LFX Mentorship Guide & Insights — FirstPR",
+    title: "LFX Mentorship (Linux Foundation Mentorship) Guide — FirstPR",
     description:
-      "Learn how Linux Foundation (LFX) Mentorship works, application timelines, stipends, and how to stand out as a mentee.",
+      "Learn how Linux Foundation Mentorship (LFX Mentorship) works, application timelines, stipends, CNCF/Linux projects, and how to stand out as an LFX mentee.",
+    keywords:
+      "LFX, LFX Mentorship, Linux Foundation Mentorship, LFX stipend, LFX projects, CNCF mentorship, open source mentorship, FirstPR",
   },
   "/programs": {
-    title: "Open-Source Programs & Deadline Planner — FirstPR",
+    title: "Open-Source Programs Planner (GSoC, LFX, Outreachy, GSoD) — FirstPR",
     description:
-      "Track open-source mentorship programs like GSoC, LFX, Outreachy, and Season of Docs with timelines, stipends, and calendar exports.",
+      "Track open-source mentorship programs including Google Summer of Code (GSoC), Linux Foundation Mentorship (LFX), Outreachy, Google Season of Docs (GSoD), and Hacktoberfest with deadlines and stipends.",
+    keywords:
+      "GSoC, Google Summer of Code, LFX, Linux Foundation Mentorship, Outreachy, GSoD, Google Season of Docs, Hacktoberfest, open source programs, open source stipends, FirstPR",
   },
   "/plan": {
-    title: "Open-Source Programs & Deadline Planner — FirstPR",
+    title: "Open-Source Programs Planner (GSoC, LFX, Outreachy, GSoD) — FirstPR",
     description:
-      "Track open-source mentorship programs like GSoC, LFX, Outreachy, and Season of Docs with timelines, stipends, and calendar exports.",
+      "Track open-source mentorship programs including Google Summer of Code (GSoC), Linux Foundation Mentorship (LFX), Outreachy, and Google Season of Docs (GSoD) with timelines and stipends.",
+    keywords:
+      "GSoC, Google Summer of Code, LFX, Linux Foundation Mentorship, Outreachy, GSoD, Google Season of Docs, open source programs, FirstPR",
     canonicalPath: "/programs",
   },
   "/ai-policy": {
@@ -126,6 +141,7 @@ export function SeoHead() {
 
     document.title = seo.title;
     upsertMeta("name", "description", seo.description);
+    upsertMeta("name", "keywords", seo.keywords ?? DEFAULT_KEYWORDS);
     upsertMeta("name", "robots", seo.robots ?? "index, follow");
     upsertCanonical(canonicalUrl);
 
