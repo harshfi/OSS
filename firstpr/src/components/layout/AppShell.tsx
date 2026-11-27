@@ -1,5 +1,6 @@
 import { Outlet, Link, useLocation, ScrollRestoration } from "react-router-dom";
 import { CommandPalette } from "@/components/CommandPalette";
+import { SeoHead } from "@/components/SeoHead";
 import { usePrefs } from "@/stores/prefs";
 import { useCommand } from "@/stores/command";
 import { Moon, Sun, Monitor, Users, ExternalLink } from "lucide-react";
@@ -14,13 +15,13 @@ function ThemeToggle() {
 
   return (
     <div className="flex gap-2">
-      <Button variant={theme === 'light' ? 'default' : 'ghost'} size="icon" onClick={() => setTheme('light')}>
+      <Button variant={theme === 'light' ? 'default' : 'ghost'} size="icon" aria-label="Switch to light theme" onClick={() => setTheme('light')}>
         <Sun className="h-4 w-4" />
       </Button>
-      <Button variant={theme === 'dark' ? 'default' : 'ghost'} size="icon" onClick={() => setTheme('dark')}>
+      <Button variant={theme === 'dark' ? 'default' : 'ghost'} size="icon" aria-label="Switch to dark theme" onClick={() => setTheme('dark')}>
         <Moon className="h-4 w-4" />
       </Button>
-      <Button variant={theme === 'system' ? 'default' : 'ghost'} size="icon" onClick={() => setTheme('system')}>
+      <Button variant={theme === 'system' ? 'default' : 'ghost'} size="icon" aria-label="Use system theme" onClick={() => setTheme('system')}>
         <Monitor className="h-4 w-4" />
       </Button>
     </div>
@@ -46,6 +47,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <SeoHead />
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container mx-auto flex h-14 items-center px-4 justify-between">
           <div className="flex gap-6 md:gap-10">
